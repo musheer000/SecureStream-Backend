@@ -18,11 +18,12 @@ import java.util.concurrent.TimeUnit;
 public class AuthenticationController {
 
     private final AuthenticationService authenticationService;
-    private final StringRedisTemplate redisTemplate;
 
-    public AuthenticationController(AuthenticationService authenticationService, StringRedisTemplate redisTemplate) {
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private StringRedisTemplate redisTemplate;
+
+    public AuthenticationController(AuthenticationService authenticationService) {
         this.authenticationService = authenticationService;
-        this.redisTemplate = redisTemplate;
     }
 
     private String getClientIP(HttpServletRequest request) {
